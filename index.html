@@ -6,9 +6,22 @@
 <title>أحمد بخيت — صفحات ويب بالعربي وإكسيل</title>
 <meta name="description" content="أحمد بخيت: صفحات ويب بالعربي للمحلات والعيادات، وشغل إكسيل وترتيب بيانات. عرض تأسيس لأول 5 عملاء.">
 <meta name="theme-color" content="#f7f3ec">
+<link rel="canonical" href="https://ahmedohmed.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="أحمد بخيت — صفحات ويب بالعربي وإكسيل">
+<meta property="og:description" content="صفحات ويب بالعربي للمحلات والعيادات، بتسليم ٤ أيام عمل. عرض تأسيس لأول 5 عملاء.">
+<meta property="og:url" content="https://ahmedohmed.github.io/portfolio/">
+<meta property="og:image" content="https://ahmedohmed.github.io/portfolio/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="أحمد بخيت، صفحات ويب بالعربي بتسليم ٤ أيام عمل">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<script>document.documentElement.className += " js";</script>
 <style>
   :root{
     --paper:#f7f3ec;
@@ -33,95 +46,157 @@
   a{color:inherit;text-decoration:none}
   .num{unicode-bidi:isolate;direction:ltr;display:inline-block}
   p{margin:0}
+  img{max-width:100%}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+  .skip{position:absolute;inset-inline-start:-9999px;top:0;background:var(--ink);color:var(--paper-2);padding:10px 16px;z-index:60}
+  .skip:focus{inset-inline-start:12px;top:12px}
 
   /* header */
-  .site-head{padding:20px 0;border-bottom:1px solid var(--line)}
+  .site-head{
+    position:sticky;top:0;z-index:30;
+    padding:14px 0;border-bottom:1px solid var(--line);
+    background:rgba(247,243,236,.9);
+    -webkit-backdrop-filter:saturate(1.1) blur(10px);backdrop-filter:saturate(1.1) blur(10px);
+  }
   .head-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .mark{font-family:Amiri,Georgia,serif;font-weight:700;font-size:23px;letter-spacing:0}
+  .mark{display:flex;align-items:center;gap:12px}
+  .mono{
+    font-family:Amiri,Georgia,serif;font-weight:700;font-size:15px;line-height:1;
+    border:1px solid #d5cbb9;width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+    letter-spacing:-.02em;color:var(--ink)
+  }
+  .mark-text{display:flex;flex-direction:column;line-height:1.15}
+  .mark-name{font-family:Amiri,Georgia,serif;font-weight:700;font-size:19px}
+  .mark-role{font-size:10px;letter-spacing:.16em;color:var(--muted);margin-top:5px}
   .head-nav{display:flex;align-items:center;gap:22px;font-size:14.5px;color:var(--ink-soft)}
-  .head-nav a.link{opacity:.8}
+  .head-nav a.link{opacity:.78;transition:opacity .2s ease}
   .head-nav a.link:hover{opacity:1}
-  .head-nav .wa{border:1px solid var(--line);padding:9px 16px;font-weight:600;color:var(--ink)}
-  @media(max-width:620px){.head-nav a.link{display:none}}
+  .head-nav .wa{border:1px solid var(--line);padding:9px 16px;font-weight:600;color:var(--ink);transition:border-color .2s ease,background .2s ease}
+  .head-nav .wa:hover{border-color:var(--ink)}
+  @media(max-width:620px){
+    .head-nav a.link{display:none}
+    .mark-role{display:none}
+  }
 
   /* hero */
-  .hero{padding:58px 0 52px}
-  @media(min-width:900px){.hero{padding:104px 0 92px}}
+  .hero{padding:56px 0 48px}
+  @media(min-width:900px){.hero{padding:104px 0 72px}}
   .label{font-size:11.5px;letter-spacing:.16em;color:var(--bronze);font-weight:600;margin-bottom:20px}
   h1{
     font-family:Amiri,Georgia,serif;font-weight:700;
-    font-size:clamp(33px,7.4vw,62px);line-height:1.32;margin:0 0 26px;
-    letter-spacing:-.01em;text-wrap:balance;
+    font-size:clamp(34px,7.2vw,64px);line-height:1.28;margin:0 0 26px;
+    letter-spacing:0;text-wrap:balance;
   }
-  .lead{font-size:16.5px;line-height:1.95;color:var(--ink-soft);max-width:44ch;margin:0 0 34px;text-wrap:pretty}
-  @media(min-width:900px){.lead{font-size:18px;max-width:48ch}}
+  .lead{font-size:16.5px;line-height:1.95;color:var(--ink-soft);max-width:46ch;margin:0 0 34px;text-wrap:pretty}
+  @media(min-width:900px){.lead{font-size:18.5px;max-width:50ch}}
   .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;font-weight:600;font-size:16px;border:1px solid transparent;border-radius:2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;font-weight:600;font-size:16px;border:1px solid transparent;border-radius:2px;transition:background .2s ease,border-color .2s ease,transform .2s ease}
   .btn-solid{background:var(--ink);color:var(--paper-2)}
-  .btn-solid:hover{background:#000}
+  .btn-solid:hover{background:#000;transform:translateY(-1px)}
   .btn-line{border-color:#d5cbb9;color:var(--ink)}
-  .btn-line:hover{border-color:var(--ink)}
+  .btn-line:hover{border-color:var(--ink);transform:translateY(-1px)}
+  .chips{list-style:none;display:flex;flex-wrap:wrap;margin:40px 0 0;padding:0;font-size:13.5px;color:var(--muted)}
+  .chips li{padding-inline:18px;border-inline-start:1px solid var(--line);line-height:1.6}
+  .chips li:first-child{padding-inline-start:0;border:0}
+  @media(max-width:520px){
+    .chips{display:grid;gap:10px;font-size:13.5px}
+    .chips li{padding:0;border:0}
+    .chips li:before{content:"";display:inline-block;width:14px;height:1px;background:var(--bronze);vertical-align:middle;margin-inline-end:10px}
+  }
+
+  .hero-grid{display:block}
+  .hero-index{display:none}
+  @media(min-width:1000px){
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;align-items:start}
+    .hero-index{display:block;margin-top:8px}
+    .idx-head{font-size:11px;letter-spacing:.16em;color:var(--bronze);font-weight:600;margin:0 0 14px}
+    .hero-index ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+    .hero-index li{border-bottom:1px solid var(--line)}
+    .hero-index a{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:baseline;padding:13px 0;font-size:14.5px;color:var(--ink-soft);transition:color .2s ease}
+    .hero-index a:hover{color:var(--ink)}
+        .idx-t{font-weight:600;color:var(--ink)}
+    .idx-m{font-size:12px;color:var(--muted)}
+    .idx-foot{margin:16px 0 0;font-size:12.5px;color:var(--muted);line-height:1.8}
+  }
 
   /* sections */
   .sec{padding:58px 0}
-  @media(min-width:900px){.sec{padding:100px 0}}
-  .sec-head{margin-bottom:34px}
+  @media(min-width:900px){.sec{padding:104px 0}}
+  .sec-head{margin-bottom:38px}
   .sec-head .label{display:flex;align-items:center;gap:16px}
   .sec-head .label::after{content:"";flex:1 1 auto;height:1px;background:currentColor;opacity:.28}
-  h2{font-family:Amiri,Georgia,serif;font-weight:700;font-size:clamp(27px,4.4vw,40px);line-height:1.35;margin:0}
+  h2{font-family:Amiri,Georgia,serif;font-weight:700;font-size:clamp(27px,4.4vw,42px);line-height:1.35;margin:0}
   .sec-sub{color:var(--muted);font-size:15.5px;margin-top:10px;max-width:52ch;text-wrap:pretty}
   h2,h3{text-wrap:balance}
-  .steps p,.det li,.det p,.about p,.offer-was,.offer-reason,.why li{text-wrap:pretty}
+  .steps p,.det li,.det p,.about p,.offer-was,.offer-reason,.why li,.work p,.contact p{text-wrap:pretty}
 
   /* work */
   .work{list-style:none;margin:0;padding:0}
-  .work li{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:26px 0;border-top:1px solid var(--line)}
+  .work li{display:block;padding:30px 0 34px;border-top:1px solid var(--line)}
   .work li:last-child{border-bottom:1px solid var(--line)}
-  .w-num{font-size:12.5px;font-weight:600;color:var(--bronze);padding-top:8px;letter-spacing:.08em}
+  .shot{display:block;border:1px solid var(--line);background:#fff;overflow:hidden;margin-bottom:20px}
+  .shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .shot:hover img{transform:scale(1.015)}
   .kicker{font-size:11.5px;letter-spacing:.14em;color:var(--muted);font-weight:600;margin-bottom:8px}
-  .work h3{font-family:Amiri,Georgia,serif;font-weight:700;font-size:22px;line-height:1.5;margin:0 0 8px}
+  .work h3{font-family:Amiri,Georgia,serif;font-weight:700;font-size:23px;line-height:1.45;margin:0 0 8px}
   .work p.desc{margin:0 0 14px;color:var(--ink-soft);font-size:15.5px;line-height:1.85}
-  .w-link{display:inline-block;font-size:14.5px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--bronze);padding-bottom:2px}
+  .work p.note-line{margin:-6px 0 14px;font-size:13.5px;color:var(--muted);line-height:1.8}
+  .w-link{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--bronze);padding-bottom:2px}
   .w-link:hover{color:var(--bronze)}
+  .w-link .ar{transition:transform .25s ease}
+  .w-link:hover .ar{transform:translateX(-4px)}
   @media(min-width:900px){
-    .work{display:grid;grid-template-columns:repeat(3,1fr)}
-    .work li{grid-template-columns:1fr;gap:0;padding:34px 0 36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+    .work li{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0 38px}
     .work li + li{border-inline-start:1px solid var(--line);padding-inline-start:30px}
     .work li:first-child{padding-inline-end:30px}
-    .w-num{display:none}
   }
 
   /* steps */
-  .steps{list-style:none;margin:0;padding:0;display:grid;gap:26px}
-  .steps li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
-  .s-num{font-family:Amiri,Georgia,serif;font-size:15px;color:var(--bronze);border:1px solid #d9cfbd;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1}
-  .steps h3{font-size:16.5px;font-weight:600;margin:0 0 3px;line-height:1.7}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .steps li{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;border-top:1px solid var(--line);padding:24px 0}
+  .steps li:last-child{border-bottom:1px solid var(--line)}
+  .s-num{font-family:Amiri,Georgia,serif;font-size:16px;color:var(--bronze);line-height:1.6;padding-top:2px;letter-spacing:.04em}
+  .steps h3{font-size:16.5px;font-weight:600;margin:0 0 4px;line-height:1.7}
   .steps p{color:var(--muted);font-size:15px;line-height:1.85}
-  @media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr);gap:40px}}
+  @media(min-width:900px){
+    .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+    .steps li{grid-template-columns:auto 1fr;padding:28px 30px 30px 0}
+    .steps li + li{border-inline-start:1px solid var(--line);padding-inline-start:30px;padding-inline-end:30px}
+    .steps li:last-child{border-bottom:0;padding-inline-end:0}
+    .steps li:first-child{padding-inline-end:30px}
+  }
 
   /* why */
-  .why{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-  .why li{position:relative;padding-inline-start:18px;font-size:15.5px;color:var(--ink-soft)}
-  .why li:before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:5px;height:5px;border-radius:50%;background:var(--bronze)}
+  .why{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .why li{border-top:1px solid var(--line);padding:20px 0 22px}
+  .why li:last-child{border-bottom:1px solid var(--line)}
+  .why b{display:block;font-weight:600;font-size:16px;margin-bottom:2px}
+  .why span{display:block;font-size:14.5px;color:var(--muted);line-height:1.8}
   @media(min-width:760px){
-    .why{grid-template-columns:repeat(4,1fr);gap:0}
-    .why li + li{border-inline-start:1px solid var(--line);padding-inline-start:26px;margin-inline-start:26px}
+    .why{grid-template-columns:repeat(4,1fr)}
+    .why li{border-bottom:1px solid var(--line);padding:24px 26px 28px}
+    .why li + li{border-inline-start:1px solid var(--line)}
+    .why li:first-child{padding-inline-start:0}
+    .why li:last-child{padding-inline-end:0}
   }
 
   /* offer */
   .offer{display:grid;gap:44px}
-  @media(min-width:900px){.offer{grid-template-columns:.92fr 1.08fr;gap:76px;align-items:start}}
-  .offer-fig{font-family:Amiri,Georgia,serif;font-weight:700;font-size:clamp(52px,11vw,86px);line-height:1.12;margin:0 0 12px}
-  .offer-fig .cur{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:400;color:var(--muted);margin-inline-start:10px}
+  @media(min-width:900px){.offer{grid-template-columns:.92fr 1.08fr;gap:80px;align-items:start}}
+  .offer-fig{font-family:Amiri,Georgia,serif;font-weight:700;font-size:clamp(54px,11vw,92px);line-height:1.08;margin:0 0 14px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .offer-fig .cur{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:400;color:var(--muted);margin-inline-start:12px}
   .offer-was{font-size:15px;color:var(--muted);line-height:1.85;margin:0 0 20px}
   .offer-count{display:inline-block;font-size:12.5px;color:var(--bronze);border:1px solid #ddd2bf;padding:9px 14px;line-height:1.7}
   .offer-reason{margin:24px 0 0;font-size:15.5px;color:var(--ink-soft);line-height:1.95;max-width:44ch}
+  .det{border-top:1px solid var(--line)}
+  .det-group{padding:22px 0 26px;border-bottom:1px solid var(--line)}
   .det h3{font-size:11.5px;letter-spacing:.14em;color:var(--muted);font-weight:600;margin:0 0 14px}
-  .det ul{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:10px}
+  .det ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .det li{position:relative;padding-inline-start:18px;font-size:15px;color:var(--ink-soft);line-height:1.8}
-  .det li:before{content:"";position:absolute;inset-inline-start:0;top:.78em;width:5px;height:5px;border-radius:50%;background:var(--bronze)}
+  .det li:before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:5px;height:5px;border-radius:50%;background:var(--bronze)}
   .det .excl li:before{background:#cbc3b4}
-  .det .fine{font-size:14px;color:var(--muted);margin:-16px 0 30px}
+  .det .fine{font-size:13.5px;color:var(--muted);margin:12px 0 0}
   .det p.terms{font-size:15px;color:var(--ink-soft);line-height:1.9;max-width:46ch}
 
   /* about */
@@ -130,24 +205,50 @@
 
   /* contact */
   .contact{background:var(--dark);color:var(--paper);padding:64px 0}
-  @media(min-width:900px){.contact{padding:88px 0}}
+  @media(min-width:900px){.contact{padding:96px 0}}
   .contact .label{color:#c2a077}
   .contact h2{color:#f8f4ed;margin:0 0 14px}
-  .contact .note{color:#a8a69d;font-size:16px;max-width:44ch;margin:0 0 28px}
+  .contact .note{color:#a8a69d;font-size:16px;max-width:40ch;margin:0 0 28px}
+  .contact-grid{display:grid;gap:40px}
+  @media(min-width:900px){.contact-grid{grid-template-columns:1.05fr .95fr;gap:72px;align-items:start}}
   .btn-paper{background:var(--paper);color:var(--dark)}
-  .btn-paper:hover{background:#fff}
+  .btn-paper:hover{background:#fff;transform:translateY(-1px)}
   .contact .phone{display:block;margin-top:20px;font-size:14.5px;letter-spacing:.08em;color:#8e8c83}
+  .phone a{color:inherit;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:2px}
+  .ask-head{font-size:11.5px;letter-spacing:.14em;color:#c2a077;font-weight:600;margin:0 0 16px}
+  .ask{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .ask li{font-size:15px;color:#c9c6bd;line-height:1.85;padding:12px 0;border-top:1px solid #2a2e2b}
+  .ask li:last-child{border-bottom:1px solid #2a2e2b}
+  .contact .resp{margin-top:22px;font-size:13.5px;color:#8e8c83}
 
   /* footer */
-  footer{padding:26px 0 46px}
+  footer{padding:28px 0 48px;border-top:1px solid var(--line);margin-top:0}
   .foot{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;color:var(--muted);font-size:13.5px}
+  .foot .craft{letter-spacing:.02em}
+
+  /* motion */
+  .js .reveal{opacity:0;transform:translateY(10px);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .js .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .js .reveal{opacity:1;transform:none;transition:none}
+    .shot img,.w-link .ar,.btn{transition:none}
+    html{scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
 
+<a class="skip" href="#main">تخطى للمحتوى</a>
+
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="mark" href="./">أحمد بخيت</a>
+    <a class="mark" href="./" aria-label="أحمد بخيت، الرئيسية">
+      <span class="mono" aria-hidden="true">أ.ب</span>
+      <span class="mark-text">
+        <span class="mark-name">أحمد بخيت</span>
+        <span class="mark-role">صفحات ويب · إكسيل</span>
+      </span>
+    </a>
     <nav class="head-nav">
       <a class="link" href="#work">الشغل</a>
       <a class="link" href="#process">الطريقة</a>
@@ -157,55 +258,73 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
   <section class="hero">
-    <div class="wrap">
-      <p class="label">القاهرة · متاح للشغل</p>
-      <h1>صفحات ويب بالعربي، وشغل إكسيل، بتسليم سريع.</h1>
-      <p class="lead">بصمم صفحات بسيطة وسريعة للمحلات والعيادات: منيو، صفحة طلب على واتساب، شيت حسابات، وترتيب بيانات. تحت تقدر تفتح كل نموذج وتجربه بنفسك.</p>
-      <div class="hero-actions">
+    <div class="wrap hero-grid">
+      <div class="hero-main">
+      <p class="label reveal">القاهرة · متاح للشغل</p>
+      <h1 class="reveal" style="--d:.05s">صفحات ويب بالعربي، بتسليم ٤ أيام عمل.</h1>
+      <p class="lead reveal" style="--d:.1s">بصمم صفحات بسيطة وسريعة للمحلات والعيادات: منيو، صفحة طلب على واتساب، شيت حسابات، وترتيب بيانات. تحت تقدر تفتح كل نموذج وتجربه بنفسك.</p>
+      <div class="hero-actions reveal" style="--d:.15s">
         <a class="btn btn-solid" href="https://wa.me/201227321252?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1">كلمني على واتساب</a>
         <a class="btn btn-line" href="#work">شوف النماذج</a>
       </div>
+      <ul class="chips reveal" style="--d:.2s">
+        <li>سعر معلن قبل ما نبدأ</li>
+        <li>عربي من الأول</li>
+        <li>تسليم ٤ أيام عمل</li>
+      </ul>
+      </div>
+
+      <aside class="hero-index reveal" style="--d:.25s" aria-label="فهرس النماذج">
+        <p class="idx-head">فهرس</p>
+        <ul>
+          <li><a href="demos/cafe/" target="_blank" rel="noopener"><span class="idx-t">موقع كافيه</span><span class="idx-m">صفحتين</span></a></li>
+          <li><a href="demos/excel/" target="_blank" rel="noopener"><span class="idx-t">شيت حسابات</span><span class="idx-m">إكسيل</span></a></li>
+          <li><a href="demos/data/" target="_blank" rel="noopener"><span class="idx-t">ترتيب بيانات</span><span class="idx-m">داتا</span></a></li>
+        </ul>
+        <p class="idx-foot">كلهم شغالين. افتحهم من موبايلك.</p>
+      </aside>
     </div>
   </section>
 
   <section class="sec" id="work">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="label">٠١ / الشغل</p>
         <h2>تلات نماذج شغالة</h2>
         <p class="sec-sub">مش صور ولا فيديو. افتحهم وجربهم من موبايلك.</p>
       </div>
 
       <ol class="work">
-        <li>
-          <span class="w-num">٠١</span>
-          <div>
-            <p class="kicker">موقع كافيه</p>
-            <h3>موقع من صفحتين</h3>
-            <p class="desc">صفحة رئيسية + منيو، عربي بالكامل، بتفتح بسرعة على الموبايل، وفيها زرار طلب على واتساب.</p>
-            <a class="w-link" href="demos/cafe/" target="_blank" rel="noopener">افتح النموذج</a>
-          </div>
+        <li class="reveal">
+          <a class="shot" href="demos/cafe/" target="_blank" rel="noopener" aria-label="افتح نموذج موقع الكافيه">
+            <img src="assets/prev/cafe.jpg" width="1200" height="675" alt="صفحة رئيسية لموقع كافيه عربي: عنوان كبير، زرار طلب على واتساب، وقائمة الأكثر طلبًا.">
+          </a>
+          <p class="kicker">٠١ · موقع كافيه</p>
+          <h3>موقع من صفحتين</h3>
+          <p class="desc">صفحة رئيسية + منيو، عربي بالكامل، بتفتح بسرعة على الموبايل، وفيها زرار طلب على واتساب.</p>
+          <p class="note-line">النموذج ده صفحتين. الصفحة الزيادة بتتسعر لوحدها.</p>
+          <a class="w-link" href="demos/cafe/" target="_blank" rel="noopener">افتح النموذج <span class="ar" aria-hidden="true">←</span></a>
         </li>
-        <li>
-          <span class="w-num">٠٢</span>
-          <div>
-            <p class="kicker">إكسيل</p>
-            <h3>شيت حسابات بمعادلات</h3>
-            <p class="desc">يومية إيرادات ومصروفات، والملخص بيحسب الإجمالي وصافي الربح لوحده من غير ما تلمس معادلة.</p>
-            <a class="w-link" href="demos/excel/" target="_blank" rel="noopener">افتح النموذج</a>
-          </div>
+        <li class="reveal" style="--d:.08s">
+          <a class="shot" href="demos/excel/" target="_blank" rel="noopener" aria-label="افتح نموذج شيت الحسابات">
+            <img src="assets/prev/excel.jpg" width="1200" height="675" alt="صفحة شيت حسابات بمعادلات: زرار تحميل الشيت، وجدول بيوضح اللي جوه الملف وأرقامه." loading="lazy">
+          </a>
+          <p class="kicker">٠٢ · إكسيل</p>
+          <h3>شيت حسابات بمعادلات</h3>
+          <p class="desc">يومية إيرادات ومصروفات، والملخص بيحسب الإجمالي وصافي الربح لوحده من غير ما تلمس معادلة.</p>
+          <a class="w-link" href="demos/excel/" target="_blank" rel="noopener">افتح النموذج <span class="ar" aria-hidden="true">←</span></a>
         </li>
-        <li>
-          <span class="w-num">٠٣</span>
-          <div>
-            <p class="kicker">داتا</p>
-            <h3>ترتيب بيانات مبعترة</h3>
-            <p class="desc">أسماء وأرقام تليفون بأشكال مختلفة وتكرار، بتتظبط في جدول واحد نضيف، وتنزّل CSV جاهز.</p>
-            <a class="w-link" href="demos/data/" target="_blank" rel="noopener">افتح النموذج</a>
-          </div>
+        <li class="reveal" style="--d:.16s">
+          <a class="shot" href="demos/data/" target="_blank" rel="noopener" aria-label="افتح نموذج ترتيب البيانات">
+            <img src="assets/prev/data.jpg" width="1200" height="675" alt="صفحة ترتيب بيانات: عمود قبل فيه أرقام تليفون بأشكال مختلفة وصفوف مكررة، وعمود بعد فاضي مستني التنضيف." loading="lazy">
+          </a>
+          <p class="kicker">٠٣ · داتا</p>
+          <h3>ترتيب بيانات مبعترة</h3>
+          <p class="desc">أسماء وأرقام تليفون بأشكال مختلفة وتكرار، بتتظبط في جدول واحد نضيف، وتنزّل CSV جاهز.</p>
+          <a class="w-link" href="demos/data/" target="_blank" rel="noopener">افتح النموذج <span class="ar" aria-hidden="true">←</span></a>
         </li>
       </ol>
     </div>
@@ -213,27 +332,27 @@
 
   <section class="sec" id="process">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="label">٠٢ / الطريقة</p>
         <h2>بنتحرك إزاي</h2>
       </div>
       <ol class="steps">
-        <li>
-          <span class="s-num">١</span>
+        <li class="reveal">
+          <span class="s-num" aria-hidden="true">١</span>
           <div>
             <h3>بتكلمني</h3>
             <p>تبعتلي على واتساب شغلك إيه، ومحتاج الصفحة تقول إيه للعميل.</p>
           </div>
         </li>
-        <li>
-          <span class="s-num">٢</span>
+        <li class="reveal" style="--d:.08s">
+          <span class="s-num" aria-hidden="true">٢</span>
           <div>
             <h3>أبعتلك شكل أولي</h3>
             <p>تشوف أول نسخة وتقول رأيك، والتعديلات تتعمل قبل التسليم.</p>
           </div>
         </li>
-        <li>
-          <span class="s-num">٣</span>
+        <li class="reveal" style="--d:.16s">
+          <span class="s-num" aria-hidden="true">٣</span>
           <div>
             <h3>تسليم ٤ أيام عمل</h3>
             <p>الصفحة تخلص، وتاخد اللينك جاهز تبعته للعملاء.</p>
@@ -245,46 +364,52 @@
 
   <section class="sec" id="price">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="label">٠٣ / السعر</p>
         <h2>عرض التأسيس</h2>
         <p class="sec-sub">لأول 5 عملاء، ولحد 31 ديسمبر.</p>
       </div>
 
       <div class="offer">
-        <div>
+        <div class="reveal">
           <p class="offer-fig"><span class="num">1,500</span><span class="cur">جنيه</span></p>
           <p class="offer-was">السعر الأساسي <span class="num">2,500</span> جنيه.<br>وبعد أول 5 عملاء بيرجع <span class="num">2,500</span> جنيه.</p>
           <p class="offer-count">باقي 5 أماكن من 5 · الرقم ده بيتحدّث بجد مع كل عميل</p>
           <p class="offer-reason">السعر أقل في أول 5 عملاء لأني بجمّع أول شغل حقيقي في البورتفوليو: بتاخد الصفحة بسعر أقل، وأنا باخد الإذن إني أعرض الموقع كحالة دراسية، وتكتبلي رأيك في الشغل بعد التسليم.</p>
         </div>
 
-        <div class="det">
-          <h3>اللي داخل في السعر</h3>
-          <ul>
-            <li>صفحة عربية واحدة، مظبوطة على الموبايل والديسكتوب</li>
-            <li>لحد 5 أقسام في الصفحة</li>
-            <li>زرار واتساب وزرار اتصال</li>
-            <li>فورم تواصل بيوصل على إيميلي</li>
-            <li>تهيئة أساسية عشان الصفحة تظهر في جوجل</li>
-            <li>تركيب على الدومين بتاعك، أو أظبطهولك</li>
-            <li>تعديلين مجانًا</li>
-            <li>تسليم في 4 أيام عمل</li>
-            <li>فيديو دقيقة واحدة يوريك تغيّر النص إزاي</li>
-          </ul>
+        <div class="det reveal" style="--d:.08s">
+          <div class="det-group">
+            <h3>اللي داخل في السعر</h3>
+            <ul>
+              <li>صفحة عربية واحدة، مظبوطة على الموبايل والديسكتوب</li>
+              <li>لحد 5 أقسام في الصفحة</li>
+              <li>زرار واتساب وزرار اتصال</li>
+              <li>فورم تواصل بيوصل على إيميلي</li>
+              <li>تهيئة أساسية عشان الصفحة تظهر في جوجل</li>
+              <li>تركيب على الدومين بتاعك، أو أظبطهولك</li>
+              <li>تعديلين مجانًا</li>
+              <li>تسليم في ٤ أيام عمل</li>
+              <li>فيديو دقيقة واحدة يوريك تغيّر النص إزاي</li>
+            </ul>
+          </div>
 
-          <h3>اللي مش داخل</h3>
-          <ul class="excl">
-            <li>الدومين والاستضافة: بسعرهم من غير أي زيادة</li>
-            <li>صفحات زيادة</li>
-            <li>لوحة تحكم</li>
-            <li>متجر</li>
-            <li>نسخة إنجليزية</li>
-          </ul>
-          <p class="fine">أي حاجة من دول بتتسعّر وتتقال قبل ما نبدأ.</p>
+          <div class="det-group">
+            <h3>اللي مش داخل</h3>
+            <ul class="excl">
+              <li>الدومين والاستضافة: بسعرهم من غير أي زيادة</li>
+              <li>صفحات زيادة</li>
+              <li>لوحة تحكم</li>
+              <li>متجر</li>
+              <li>نسخة إنجليزية</li>
+            </ul>
+            <p class="fine">أي حاجة من دول بتتسعّر وتتقال قبل ما نبدأ.</p>
+          </div>
 
-          <h3>الدفع</h3>
-          <p class="terms">50% مقدم، والباقي بعد ما توافق على الشغل. لو أول تصميم مش عاجبك، مش بتدفع الباقي.</p>
+          <div class="det-group">
+            <h3>الدفع</h3>
+            <p class="terms"><span class="num">50%</span> مقدم، والباقي بعد ما توافق على الشغل. لو أول تصميم مش عاجبك، مش بتدفع الباقي.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -292,24 +417,24 @@
 
   <section class="sec" id="why">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="label">٠٤ / ليه أنا</p>
       </div>
       <ul class="why">
-        <li>تسليم ٤ أيام عمل</li>
-        <li>عربي من الأول</li>
-        <li>متظبط على الموبايل</li>
-        <li>واتساب مباشر</li>
+        <li class="reveal"><b>تسليم ٤ أيام عمل</b><span>موعد مكتوب من أول يوم، مش "قريب".</span></li>
+        <li class="reveal" style="--d:.06s"><b>عربي من الأول</b><span>النص والاتجاه والأرقام متظبطين، مش ترجمة.</span></li>
+        <li class="reveal" style="--d:.12s"><b>متظبط على الموبايل</b><span>أغلب اللي هيفتح صفحتك هيفتحها من موبايله.</span></li>
+        <li class="reveal" style="--d:.18s"><b>واتساب مباشر</b><span>العميل بيدوس ويكلمك، مفيش فورم معقد في النص.</span></li>
       </ul>
     </div>
   </section>
 
   <section class="sec" id="about" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="label">٠٥ / عني</p>
       </div>
-      <div class="about">
+      <div class="about reveal">
         <p>أنا أحمد، طالب في كلية حاسبات ومعلومات، سنة تالتة. بعمل صفحات ويب بسيطة وسريعة بالعربي، وبستخدم إكسيل كل يوم في شغل التشغيل والمخازن.</p>
         <p>فاهم اللي المحل أو العيادة محتاجاه فعلاً: منيو نضيف، زرار طلب على واتساب، ورقم يبان من أول نظرة، وشيت يحسب صح من غير ما حد يفضل يجمّع بالألة الحاسبة.</p>
       </div>
@@ -317,12 +442,23 @@
   </section>
 
   <section class="contact">
-    <div class="wrap">
-      <p class="label">تواصل</p>
-      <h2>تحب صفحة لمحلك؟</h2>
-      <p class="note">ابعتلي على واتساب وقولي شغلك إيه، وأنا أقولك الصفحة هتطلع إزاي.</p>
-      <a class="btn btn-paper" href="https://wa.me/201227321252?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1">كلّمني على واتساب</a>
-      <p class="phone"><span class="num">0122 732 1252</span></p>
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <p class="label">تواصل</p>
+        <h2>تحب صفحة لمحلك؟</h2>
+        <p class="note">ابعتلي على واتساب وقولي شغلك إيه، وأنا أقولك الصفحة هتطلع إزاي.</p>
+        <a class="btn btn-paper" href="https://wa.me/201227321252?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1">كلّمني على واتساب</a>
+        <p class="phone"><a href="tel:+201227321252" aria-label="اتصل على 01227321252"><span class="num">0122 732 1252</span></a></p>
+      </div>
+      <div class="reveal" style="--d:.08s">
+        <p class="ask-head">ابعتلي إيه في أول رسالة</p>
+        <ul class="ask">
+          <li>شغلك إيه، ومحتاج الصفحة تقول إيه للعميل</li>
+          <li>لينك صفحتك الحالية، أو صورة للمنيو أو الأسعار</li>
+          <li>لو عندك ميزانية في دماغك، قولها من الأول</li>
+        </ul>
+        <p class="resp">برد على الرسايل في نفس اليوم.</p>
+      </div>
     </div>
   </section>
 
@@ -331,9 +467,23 @@
 <footer>
   <div class="wrap foot">
     <span>أحمد بخيت</span>
+    <span class="craft">صفحة واحدة، مبنية بإيد، من غير قوالب ولا مكتبات</span>
     <span>القاهرة · 2026</span>
   </div>
 </footer>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ for(var i=0;i<els.length;i++) els[i].classList.add('in'); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{rootMargin:'0px 0px -6% 0px',threshold:0.06});
+  for(var j=0;j<els.length;j++) io.observe(els[j]);
+})();
+</script>
 
 </body>
 </html>
