@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شيت حسابات إكسيل — أحمد بخيت</title>
+<meta name="theme-color" content="#faf7f2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#faf7f2;color:#16211f;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  .back{display:inline-block;margin:20px 0 0;color:#0e6b5e;text-decoration:none;font-weight:700;font-size:14px}
+  h1{font-size:clamp(26px,5vw,38px);margin:14px 0 8px;font-weight:800;line-height:1.35}
+  .lead{color:#4d5c59;font-size:16.5px;margin:0 0 24px;max-width:52ch}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;background:#0e6b5e;color:#fff;font-size:16px}
+  .note{color:#7b8a87;font-size:13.5px;margin-top:10px}
+  .card{background:#fff;border:1px solid #e8e2d8;border-radius:18px;padding:6px 20px 18px;margin:26px 0}
+  .card h2{font-size:17px;margin:18px 0 8px;font-weight:800}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:10px 8px;border-bottom:1px solid #f0ebe2;text-align:right}
+  th{font-size:12.5px;color:#7b8a87;font-weight:700}
+  td.num{font-variant-numeric:tabular-nums}
+  .in{color:#1b6e4b;font-weight:700}
+  .out{color:#b3261e;font-weight:700}
+  .net{background:#e6f1ee;font-weight:800}
+  ul{color:#4d5c59;font-size:15.5px;padding-inline-start:20px;margin:0}
+  ul li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../">→ رجوع للبورتفوليو</a>
+  <h1>شيت حسابات بمعادلات</h1>
+  <p class="lead">شيت واحد تسجّل فيه كل حركة، والملخص بيحسب الإجمالي وصافي الربح لوحده. من غير معادلات تكتبها ولا أرقام تجمّعها بإيدك.</p>
+  <a class="btn" href="../../assets/accounting-sheet.xlsx" download>حمّل الشيت (Excel)</a>
+  <p class="note">ملف .xlsx — يفتح في Excel وGoogle Sheets وLibreOffice.</p>
+
+  <div class="card">
+    <h2>اللي جواه</h2>
+    <table>
+      <thead>
+        <tr><th>الشيت</th><th>فيه إيه</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>اليومية</td><td>التاريخ · البيان · النوع (إيراد / مصروف) · المبلغ · ملاحظات</td></tr>
+        <tr><td>الملخص</td><td>إجمالي الإيرادات · إجمالي المصروفات · صافي الربح · عدد الحركات</td></tr>
+        <tr><td>تعليمات</td><td>٤ سطور تقول للمستخدم يعمل إيه</td></tr>
+      </tbody>
+    </table>
+
+    <h2>أرقام الملف اللي هتنزّله</h2>
+    <table>
+      <thead>
+        <tr><th>البند</th><th>القيمة</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>إجمالي الإيرادات</td><td class="num in">7,390 ج.م</td></tr>
+        <tr><td>إجمالي المصروفات</td><td class="num out">1,380 ج.م</td></tr>
+        <tr class="net"><td>صافي الربح</td><td class="num">6,010 ج.م</td></tr>
+      </tbody>
+    </table>
+
+    <h2>حاجات صغيرة بتفرق</h2>
+    <ul>
+      <li>قائمة منسدلة في عمود النوع، فمحدش يكتب "ايراد" و"إيراد" بشكلين.</li>
+      <li>المصروفات بتبان بأحمر والإيرادات بأخضر من غير ما تلوّن بإيدك.</li>
+      <li>الصف الأول ثابت وانت بتنزل في الجدول، وفيه فلتر على العناوين.</li>
+      <li>الشيت مفتوح لـ 60 صف، وسحب المعادلة لتحت بيوسّعه.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

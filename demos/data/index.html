@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ترتيب بيانات مبعترة — أحمد بخيت</title>
+<meta name="theme-color" content="#faf7f2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#faf7f2;color:#16211f;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  .back{display:inline-block;margin:20px 0 0;color:#0e6b5e;text-decoration:none;font-weight:700;font-size:14px}
+  h1{font-size:clamp(25px,5vw,36px);margin:14px 0 8px;font-weight:800;line-height:1.35}
+  .lead{color:#4d5c59;font-size:16.5px;margin:0 0 22px;max-width:54ch}
+  .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+  button{font-family:inherit;font-size:15.5px;font-weight:700;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid #0e6b5e;background:#0e6b5e;color:#fff;cursor:pointer}
+  button.ghost{background:#fff;color:#0e6b5e}
+  button:disabled{opacity:.45;cursor:default}
+  .stat{font-size:14.5px;color:#5b6b68}
+  .stat b{color:#16211f}
+  .grid{display:grid;gap:18px}
+  @media(min-width:860px){.grid{grid-template-columns:1fr 1fr}}
+  .panel{background:#fff;border:1px solid #e8e2d8;border-radius:18px;padding:16px 18px}
+  .panel h2{font-size:15px;margin:0 0 4px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .panel .cap{font-size:13px;color:#7b8a87;margin:0 0 10px}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .dirty .dot{background:#b3261e}
+  .clean .dot{background:#1b6e4b}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:8px 6px;border-bottom:1px solid #f0ebe2;text-align:right;white-space:nowrap}
+  th{font-size:11.5px;color:#7b8a87;font-weight:700}
+  .dirty td{color:#6b5a5a}
+  .clean td{color:#16211f}
+  .warn{color:#b3261e}
+  .ok{color:#1b6e4b;font-weight:700}
+  .hidden{display:none}
+  .empty{color:#7b8a87;font-size:14px;padding:18px 0}
+  .legend{font-size:13px;color:#7b8a87;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../">→ رجوع للبورتفوليو</a>
+  <h1>ترتيب بيانات مبعترة</h1>
+  <p class="lead">دي بيانات عملاء جاية من واتساب وإكسيل مع بعض: مسافات زيادة، أرقام تليفون بثلاث أشكال، وصفوف مكررة. اضغط الزرار وشوف بتترتب إزاي.</p>
+
+  <div class="bar">
+    <button id="run">نضّف البيانات</button>
+    <button id="csv" class="ghost" disabled>حمّل CSV</button>
+    <span class="stat" id="stat">11 صف داخل</span>
+  </div>
+
+  <div class="grid">
+    <div class="panel dirty">
+      <h2><span class="dot"></span> قبل</h2>
+      <p class="cap">زي ما وصلت</p>
+      <table id="before">
+        <thead><tr><th>الاسم</th><th>التليفون</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="legend">الأحمر = مسافة زيادة أو رقم مش موحّد. الصفوف اللي تحتها خط مكررة.</p>
+    </div>
+
+    <div class="panel clean">
+      <h2><span class="dot"></span> بعد</h2>
+      <p class="cap" id="aftercap">لسه ما اتنضفتش</p>
+      <table id="after">
+        <thead><tr><th>الاسم</th><th>التليفون</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty" id="empty">اضغط "نضّف البيانات" تشوف النتيجة.</p>
+      <p class="legend hidden" id="legend2">الأسماء اتشالت منها المسافات الزيادة، والأرقام بقت كلها بصيغة 01xxxxxxxxx، والتكرار اتشال.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const raw = [
+  {name:"  محمد علي ",        phone:"0100 123 4567"},
+  {name:"سارة حسن",           phone:"+20 101 234 5678"},
+  {name:"محمد  علي",          phone:"01001234567"},
+  {name:"Ahmed   Bakhet",     phone:"0123-456-7890"},
+  {name:"نور الدين ",         phone:"+201223344556"},
+  {name:"سارة حسن",           phone:"01012345678"},
+  {name:"ahmed bakhet",       phone:"01234567890"},
+  {name:"هدى مصطفى",          phone:"011 5566 7788"},
+  {name:"  هدى مصطفى",        phone:"01155667788"},
+  {name:"كريم سمير",          phone:"0155 998 8776"},
+  {name:"مريم  فؤاد",         phone:"+20 128 765 4321"}
+];
+
+const normPhone = p => {
+  let d = p.replace(/\D/g, "");
+  if (d.startsWith("0020")) d = d.slice(2);
+  if (d.startsWith("20") && d.length === 12) d = "0" + d.slice(2);
+  if (d.length === 10 && d.startsWith("1")) d = "0" + d;
+  return d;
+};
+const normName = n => n.replace(/\s+/g, " ").trim();
+const titleCase = n => n.replace(/\S+/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+
+const beforeBody = document.querySelector("#before tbody");
+raw.forEach(r => {
+  const tr = document.createElement("tr");
+  const nameIssue = r.name !== normName(r.name);
+  const phoneIssue = r.phone !== normPhone(r.phone);
+  tr.innerHTML = `<td>${nameIssue ? '<span class="warn">·</span> ' : ''}${r.name.replace(/ /g,"&nbsp;")}</td>
+                  <td>${phoneIssue ? '<span class="warn">·</span> ' : ''}${r.phone}</td>`;
+  beforeBody.appendChild(tr);
+});
+
+let cleaned = [];
+document.getElementById("run").addEventListener("click", () => {
+  const seen = new Set();
+  cleaned = [];
+  raw.forEach(r => {
+    const phone = normPhone(r.phone);
+    if (seen.has(phone)) return;
+    seen.add(phone);
+    cleaned.push({name: titleCase(normName(r.name)), phone});
+  });
+  const body = document.querySelector("#after tbody");
+  body.innerHTML = "";
+  cleaned.forEach(c => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${c.name}</td><td class="ok">${c.phone}</td>`;
+    body.appendChild(tr);
+  });
+  document.getElementById("empty").classList.add("hidden");
+  document.getElementById("legend2").classList.remove("hidden");
+  document.getElementById("aftercap").textContent = `${cleaned.length} صف نضيف`;
+  document.getElementById("stat").innerHTML = `<b>${raw.length}</b> صف داخل → <b>${cleaned.length}</b> صف بعد التنضيف`;
+  const btn = document.getElementById("csv");
+  btn.disabled = false;
+  btn.textContent = "حمّل CSV";
+  document.getElementById("run").textContent = "نضّف تاني";
+});
+
+document.getElementById("csv").addEventListener("click", () => {
+  const lines = ["الاسم,التليفون", ...cleaned.map(c => `${c.name},${c.phone}`)];
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "cleaned-contacts.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>

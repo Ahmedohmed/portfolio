@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المنيو — دار القهوة</title>
+<meta name="theme-color" content="#241a12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f7efe3;color:#241a12;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  header{background:#241a12;color:#f7efe3;position:sticky;top:0;z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+  .logo{font-weight:800;font-size:19px}
+  .logo i{font-style:normal;color:#d79a5b}
+  nav{display:flex;gap:16px;align-items:center;font-size:15px;font-weight:600}
+  nav a{text-decoration:none;opacity:.85}
+  nav a.on{opacity:1;border-bottom:2px solid #d79a5b;padding-bottom:2px}
+  .order{background:#d79a5b;color:#241a12;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+  .head{padding:40px 0 10px}
+  h1{font-size:clamp(27px,5vw,38px);margin:0 0 8px;font-weight:800}
+  .head p{color:#7a6650;margin:0;font-size:15.5px}
+  .cat{padding:26px 0 6px}
+  .cat h2{font-size:19px;margin:0 0 10px;font-weight:800;display:flex;align-items:center;gap:10px}
+  .cat h2:after{content:"";flex:1;height:1px;background:#e2d3bd}
+  .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px dashed #e2d3bd}
+  .row:last-child{border-bottom:0}
+  .row b{font-weight:700;font-size:16px}
+  .row span.d{display:block;color:#7a6650;font-size:13.5px;font-weight:400}
+  .row em{font-style:normal;font-weight:800;color:#8a5a25;white-space:nowrap}
+  .cta{background:#241a12;color:#f7efe3;border-radius:18px;padding:26px 22px;text-align:center;margin:34px 0 10px}
+  .cta p{color:#c9b8a4;margin:0 0 16px;font-size:15px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;background:#d79a5b;color:#241a12;font-size:15.5px}
+  footer{padding:18px 0 40px;text-align:center;color:#8a7358;font-size:14px}
+  .demo{background:#1b130d;color:#8d7a66;font-size:12.5px;text-align:center;padding:10px 16px}
+  .demo a{color:#d79a5b;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">دار <i>القهوة</i></div>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a class="on" href="menu.html">المنيو</a>
+    </nav>
+    <a class="order" href="https://wa.me/201092158193" target="_blank" rel="noopener">اطلب على واتساب</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="head">
+    <h1>المنيو</h1>
+    <p>كل الأسعار بالجنيه المصري. الطلب على واتساب أو من الفرع.</p>
+  </div>
+
+  <div class="cat">
+    <h2>قهوة ساخنة</h2>
+    <div class="row"><b>إسبريسو<span class="d">شوت واحد أو مزدوج</span></b><em>30</em></div>
+    <div class="row"><b>كابتشينو<span class="d">إسبريسو مع رغوة لبن</span></b><em>45</em></div>
+    <div class="row"><b>لاتيه<span class="d">لبن أكتر وقهوة أنعم</span></b><em>50</em></div>
+    <div class="row"><b>قهوة فرنساوي<span class="d">تحميص غامق</span></b><em>40</em></div>
+    <div class="row"><b>قهوة تركي<span class="d">على الرملة</span></b><em>25</em></div>
+  </div>
+
+  <div class="cat">
+    <h2>مشروبات باردة</h2>
+    <div class="row"><b>آيس لاتيه<span class="d">قهوة ولبن على تلج</span></b><em>55</em></div>
+    <div class="row"><b>آيس سبانيش لاتيه<span class="d">باللبن المكثف</span></b><em>60</em></div>
+    <div class="row"><b>عصير مانجو<span class="d">طازة</span></b><em>55</em></div>
+    <div class="row"><b>ليمون بالنعناع<span class="d">مثلج</span></b><em>40</em></div>
+  </div>
+
+  <div class="cat">
+    <h2>حلويات</h2>
+    <div class="row"><b>تشيز كيك<span class="d">قطعة</span></b><em>60</em></div>
+    <div class="row"><b>كرواسون بالشوكولاتة<span class="d">بيتزا بالشوكولاتة</span></b><em>35</em></div>
+    <div class="row"><b>وافل<span class="d">بالنوتيلا أو العسل</span></b><em>70</em></div>
+  </div>
+
+  <div class="cta">
+    <p>تبعت طلبك على واتساب وتستلمه من الفرع؟</p>
+    <a class="btn" href="https://wa.me/201092158193" target="_blank" rel="noopener">اطلب على واتساب</a>
+  </div>
+
+  <footer>شارع 9، المعادي · من 8 الصبح لـ 12 بالليل</footer>
+</div>
+
+<div class="demo">نموذج تجريبي من شغل <a href="../../">أحمد بخيت</a> — مش محل حقيقي</div>
+
+</body>
+</html>
