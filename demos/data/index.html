@@ -35,6 +35,7 @@
   .dirty td{color:#6b5a5a}
   .clean td{color:#16211f}
   .warn{color:#b3261e}
+  .dirty tr.dup td{text-decoration:underline;text-decoration-color:#d9a9a4;text-underline-offset:4px}
   .ok{color:#1b6e4b;font-weight:700}
   .hidden{display:none}
   .empty{color:#7b8a87;font-size:14px;padding:18px 0}
@@ -103,12 +104,16 @@ const normName = n => n.replace(/\s+/g, " ").trim();
 const titleCase = n => n.replace(/\S+/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
 
 const beforeBody = document.querySelector("#before tbody");
+const counts = {};
+raw.forEach(r => { const p = normPhone(r.phone); counts[p] = (counts[p] || 0) + 1; });
+
 raw.forEach(r => {
   const tr = document.createElement("tr");
   const nameIssue = r.name !== normName(r.name);
   const phoneIssue = r.phone !== normPhone(r.phone);
+  if (counts[normPhone(r.phone)] > 1) tr.className = "dup";
   tr.innerHTML = `<td>${nameIssue ? '<span class="warn">·</span> ' : ''}${r.name.replace(/ /g,"&nbsp;")}</td>
-                  <td>${phoneIssue ? '<span class="warn">·</span> ' : ''}${r.phone}</td>`;
+                  <td>${phoneIssue ? '<span class="warn">·</span> ' : ''}<span dir="ltr">${r.phone}</span></td>`;
   beforeBody.appendChild(tr);
 });
 
